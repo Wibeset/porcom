@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- The Open Graph cover, 1200 × 630, set like the home page's hero: the words on the left, the phone with its
+     halo on the right. scripts/build-og.sh renders it once per language (?lang=en|fr|es) to assets/og-<lang>.png. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { position: relative; }
+  .words { position: absolute; left: 80px; top: 0; bottom: 0; width: 640px; display: flex; flex-direction: column; justify-content: center; }
+  .logo { width: 64px; height: 64px; margin-bottom: 30px; }
+  .label { font-size: 17px; }
+  h1 { font-size: 60px; max-width: none; margin: 16px 0 28px; }
+  .swash::after { animation: none; }
+  .tagline { font-size: 24px; line-height: 1.45; color: var(--muted); max-width: 26em; }
+  .art { position: absolute; top: 0; bottom: 0; left: 760px; right: 0; }
+  .art::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 520px;
+    aspect-ratio: 3 / 4;
+    translate: -50% 0;
+    background:
+      radial-gradient(closest-side at 28% 32%, rgb(200 62 56 / 0.6), transparent),
+      radial-gradient(closest-side at 74% 52%, rgb(214 140 48 / 0.45), transparent),
+      radial-gradient(closest-side at 42% 78%, rgb(124 92 196 / 0.5), transparent);
+    filter: blur(70px);
+  }
+  .art .device { position: absolute; top: 64px; left: 50%; width: 330px; translate: -50% 0; }
+</style>
+</head>
+<body>
+  <div class="words">
+    <img class="logo" src="../assets/logo-blog.png" alt="">
+    <p class="label" id="label"></p>
+    <h1 id="title"></h1>
+    <p class="tagline" id="tagline"></p>
+  </div>
+  <div class="art"><figure class="device"><img id="shot" alt=""></figure></div>
+<script>
+  const copy = {
+    en: ["Porcom — Movie & TV show journal", "A tiny journal for everything you <em class=swash>watch</em>.",
+         "Trailers, episodes, verdicts and your hours on screen. Free, no account, no ads."],
+    fr: ["Porcom — Journal de films et de séries", "Un petit journal pour tout ce que tu <em class=swash>regardes</em>.",
+         "Bandes-annonces, épisodes, verdicts et tes heures d’écran. Gratuit, sans compte, sans pub."],
+    es: ["Porcom — Diario de películas y series", "Un pequeño diario para todo lo que <em class=swash>ves</em>.",
+         "Tráileres, episodios, veredictos y tus horas frente a la pantalla. Gratis, sin cuenta, sin anuncios."],
+  };
+  const lang = new URLSearchParams(location.search).get("lang") || "en";
+  const [label, title, tagline] = copy[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("label").textContent = label;
+  document.getElementById("title").innerHTML = title;
+  document.getElementById("tagline").textContent = tagline;
+  document.getElementById("shot").src = `../assets/screens/${lang}/home-dark.webp`;
+</script>
+</body>
+</html>
