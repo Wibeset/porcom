@@ -2,8 +2,8 @@
 """Build the "movies in order" pages: one hub and one page per saga, in English, French and Spanish.
 
 The films (years, running times, titles) live in scripts/sagas/films.py, the text in scripts/sagas/{en,fr,es}.py.
-This script writes the pages, adds them to sitemap.xml and llms.txt, and adds the hub to the Guides list in the
-footer of every other page. Run it again after any change; it rewrites what it made. Run from anywhere:
+This script writes the pages, with the bar and the footer of every page (chrome.py), and adds them to sitemap.xml
+and llms.txt. Run it again after any change; it rewrites what it made. Run from anywhere:
 
     python3 scripts/make-sagas.py
 """
@@ -17,53 +17,21 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent / "sagas"))
 from films import SAGAS, TODAY  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import chrome  # noqa: E402
 
 SITE = "https://porcom.app"
 LANGS = ["en", "fr", "es"]
 LOCALE = {"en": "en_CA", "fr": "fr_CA", "es": "es_ES"}
-LANG_NAME = {"en": "English", "fr": "Français", "es": "Español"}
 STORE = "https://apps.apple.com/app/id6825954523"
 T = {l: importlib.import_module(l) for l in LANGS}
 
-# The footer's first row, per language: (path from the root, label).
-FOOT = {
-    "en": [("support/", "Support"), ("privacy/", "Privacy"), ("whats-new/", "What’s new")],
-    "fr": [("fr/assistance/", "Assistance"), ("fr/confidentialite/", "Confidentialité"), ("fr/nouveautes/", "Nouveautés")],
-    "es": [("es/soporte/", "Soporte"), ("es/privacidad/", "Privacidad"), ("es/novedades/", "Novedades")],
-}
-BLOG = {"en": "The blog ↗", "fr": "Le blogue ↗", "es": "El blog ↗"}
-# Guides, as in the footer of the other pages, with the hub after "Where to watch".
-GUIDES = {
-    "en": [("tv-show-tracker/", "TV show tracker"), ("movie-diary/", "Movie diary"), ("watchlist-app/", "Watchlist"),
-           ("year-in-review/", "Year in review"), ("where-to-watch/", "Where to watch"), ("watch-order/", "Movies in order")]
-          + [(f"{k}-alternative/", f"{n} alternative") for k, n in [
-              ("tv-time", "TV Time"), ("letterboxd", "Letterboxd"), ("trakt", "Trakt"), ("serializd", "Serializd"),
-              ("simkl", "Simkl"), ("justwatch", "JustWatch"), ("imdb", "IMDb"), ("betaseries", "BetaSeries"),
-              ("sequel", "Sequel"), ("sofa-time", "Sofa Time")]],
-    "fr": [("fr/suivi-de-series/", "Suivi de séries"), ("fr/journal-de-films/", "Journal de films"),
-           ("fr/liste-a-voir/", "Liste à voir"), ("fr/bilan-annuel/", "Bilan de l’année"), ("fr/ou-regarder/", "Où regarder"),
-           ("fr/films-dans-l-ordre/", "Films dans l’ordre")]
-          + [(f"fr/alternative-{k}/", f"Alternative à {n}") for k, n in [
-              ("tv-time", "TV Time"), ("letterboxd", "Letterboxd"), ("trakt", "Trakt"), ("serializd", "Serializd"),
-              ("simkl", "Simkl"), ("justwatch", "JustWatch"), ("imdb", "IMDb"), ("betaseries", "BetaSeries"),
-              ("sequel", "Sequel"), ("sofa-time", "Sofa Time")]],
-    "es": [("es/seguimiento-de-series/", "Seguimiento de series"), ("es/diario-de-peliculas/", "Diario de películas"),
-           ("es/lista-para-ver/", "Lista para ver"), ("es/resumen-anual/", "Resumen del año"), ("es/donde-ver/", "Dónde ver"),
-           ("es/peliculas-en-orden/", "Películas en orden")]
-          + [(f"es/alternativa-{k}/", f"Alternativa a {n}") for k, n in [
-              ("tv-time", "TV Time"), ("letterboxd", "Letterboxd"), ("trakt", "Trakt"), ("serializd", "Serializd"),
-              ("simkl", "Simkl"), ("justwatch", "JustWatch"), ("imdb", "IMDb"), ("betaseries", "BetaSeries"),
-              ("sequel", "Sequel"), ("sofa-time", "Sofa Time")]],
-}
 # The path of the app's own guides, per language (for the links in the text: {up}movie-diary/ and so on).
 APP_LINKS = {
     "en": {},
     "fr": {"watchlist-app/": "fr/liste-a-voir/", "movie-diary/": "fr/journal-de-films/", "year-in-review/": "fr/bilan-annuel/"},
     "es": {"watchlist-app/": "es/lista-para-ver/", "movie-diary/": "es/diario-de-peliculas/", "year-in-review/": "es/resumen-anual/"},
 }
-HEART = ('<svg class="heart" viewBox="0 0 24 22" role="img" aria-label="{label}"><path d="M12 21.6 10.3 20C4.2 14.5 0 '
-         '10.8 0 6.3 0 2.7 2.8 0 6.3 0c2 0 4 .9 5.7 2.5C13.7.9 15.7 0 17.7 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 '
-         '13.7Z"/></svg>')
 APPLE = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5Z"/></svg>')
 
 e = html.escape
@@ -191,28 +159,9 @@ def breadcrumb_ld(lang, crumbs):
 
 
 def foot(lang, up, alternates, current):
-    ui = T[lang].UI
-    first = [f'      <a href="{STORE}">App Store ↗</a>']
-    first += [f'      <a href="{up}{p}">{e(n)}</a>' for p, n in FOOT[lang]]
-    first.append(f'      <a href="https://porcom.tumblr.com">{BLOG[lang]}</a>')
-    first += [f'      <a href="{up}{alternates[l]}" hreflang="{l}" lang="{l}">{LANG_NAME[l]}</a>' for l in LANGS if l != lang]
-    guides = []
-    for p, n in GUIDES[lang]:
-        cur = ' aria-current="page"' if p == current else ""
-        guides.append(f'      <a href="{up}{p}"{cur}>{e(n)}</a>')
-    made = ui["made"].format(heart=HEART.format(label=ui["love"]))
+    """The end of the page. The footer, like the bar, is added by chrome.py when the page is written."""
     return f"""    </article>
   </main>
-
-  <footer>
-    <nav aria-label="{e(ui['footer_label'])}">
-{chr(10).join(first)}
-    </nav>
-    <nav class="guides" aria-label="{e(ui['guides_label'])}">
-{chr(10).join(guides)}
-    </nav>
-    <p>{made}</p>
-  </footer>
 
   <script src="{up}assets/main.js" defer></script>
 </body>
@@ -375,7 +324,7 @@ def hub_page(lang):
 def write(here, text):
     path = ROOT / here / "index.html"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_text(chrome.apply(path, text))
 
 
 def all_pages():
@@ -415,34 +364,6 @@ def update_llms():
     p.write_text(s)
 
 
-def update_footers():
-    """Add the hub to the Guides list of every page this script didn't write, right after "Where to watch"."""
-    made = {ROOT / p / "index.html" for alts in all_pages() for p in alts.values()}
-    where = {"en": ("where-to-watch/", "watch-order/", "Movies in order"),
-             "fr": ("ou-regarder/", "films-dans-l-ordre/", "Films dans l’ordre"),
-             "es": ("donde-ver/", "peliculas-en-orden/", "Películas en orden")}
-    for path in sorted(ROOT.rglob("*.html")):
-        if path in made or "porcom.app-audit" in path.parts or "scripts" in path.parts:
-            continue
-        s = path.read_text()
-        if 'class="guides"' not in s:
-            continue
-        nav = re.search(r'<nav class="guides".*?</nav>', s, flags=re.S)
-        block = nav.group(0)
-        if any(new in block for _, new, _ in where.values()):
-            continue
-        for old, new, label in where.values():
-            m = re.search(r'( *)<a href="([^"]*)' + re.escape(old) + r'"[^>]*>[^<]*</a>\n', block)
-            if m:
-                line = f'{m.group(1)}<a href="{m.group(2)}{new}">{label}</a>\n'
-                block = block[:m.end()] + line + block[m.end():]
-                break
-        else:
-            print("no Where to watch link in", path.relative_to(ROOT))
-            continue
-        path.write_text(s[:nav.start()] + block + s[nav.end():])
-
-
 def main():
     for l in LANGS:
         write(*hub_page(l))
@@ -450,7 +371,6 @@ def main():
             write(*saga_page(l, sid))
     update_sitemap()
     update_llms()
-    update_footers()
 
 
 if __name__ == "__main__":

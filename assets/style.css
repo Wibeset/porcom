@@ -95,8 +95,7 @@ h2 {
   font-size: 28px;
   font-weight: 400;
   line-height: 1.3;
-  /* Quiet signposts, the same tone as the label above the title. */
-  color: var(--muted);
+  color: var(--white);
 }
 
 p { line-height: 1.6; }
@@ -108,13 +107,16 @@ p + p { margin-top: 15px; }
    unlike `hidden`, doesn't make a scroll container, so the sticky phone keeps working. */
 .split {
   overflow-x: clip;
+  /* On the home page's centred grid (.wrap). */
+  max-width: 1320px;
+  margin: 0 auto;
   display: grid;
   /* The words take the larger share; the phone is sized by the window's height and needs less. */
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
 /* Above the phone's halo, which may drift in behind the words. */
-.content { position: relative; z-index: 1; padding: 72px clamp(24px, 4vw, 64px) 64px clamp(24px, 7vw, 140px); }
+.content { position: relative; z-index: 1; padding: 40px clamp(24px, 4vw, 64px) 64px clamp(20px, 4vw, 56px); }
 
 .screen p { max-width: 794px; }
 /* In the screen sections, the words sit right under their heading. */
@@ -195,13 +197,16 @@ h1 { isolation: isolate; }
   align-items: center;
   gap: 10px;
   padding: 12px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 999px;
+  background: var(--white);
+  color: var(--bg);
   font-size: 17px;
+  font-weight: 600;
   text-decoration: none;
-  transition: border-color 0.25s ease, background-color 0.25s ease;
+  transition: transform 0.2s ease, background-color 0.2s ease;
 }
-.store:hover { border-color: var(--white); background: rgba(255, 255, 255, 0.04); }
+/* The white pill of the home page, a little smaller. */
+.store:hover { transform: translateY(-2px); background: rgb(255 255 255 / 0.9); }
 .store svg { width: 18px; height: 18px; fill: currentColor; }
 
 .soon { color: var(--faint); white-space: nowrap; }
@@ -280,13 +285,13 @@ h1 { isolation: isolate; }
 /* On wide screens the right half stays put while the left scrolls; its screens cross-fade into one another. */
 .preview {
   position: sticky;
-  top: 0;
+  top: 68px;
   align-self: start;
   display: grid;
   justify-items: center;
   align-items: start;
-  height: 100vh;
-  padding-top: 7vh;
+  height: calc(100vh - 68px);
+  padding-top: 4vh;
   /* The phone runs off the bottom of the window. Only the top and bottom are clipped, so the halo can spread
      sideways (.split's overflow-x: clip keeps it from adding a horizontal scroll). */
   clip-path: inset(0 -100vw);
@@ -370,26 +375,7 @@ html:not(.js) .preview .device img:first-child { opacity: 1; scale: 1; }
 /* Each screen also travels with its words, for narrow windows. */
 .shot { display: none; }
 
-/* Footer */
-
-/* The links, then “Made with ♥ by Wibeset.”, left-aligned like everything else. */
-footer {
-  margin-top: 40px;
-  padding: 0 clamp(24px, 7vw, 140px) 56px;
-}
-footer p { font-size: 16px; color: var(--muted); }
-footer p a { color: var(--white); text-decoration: none; }
-footer p a:hover { text-decoration: underline; }
 .heart { display: inline-block; width: 15px; height: 14px; margin: 0 2px; vertical-align: -1px; fill: #e5383b; }
-/* Each link is padded to a 44px tap target; the rows sit closer to make up for it. */
-footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: 15px; }
-footer nav a { display: inline-block; padding: 12px 0; }
-/* The guides, on every page but the home page (which lists them in its own section). */
-footer nav.guides { font-size: 14px; }
-footer p { margin-top: 10px; }
-footer nav a { color: var(--faint); text-decoration: none; }
-.content footer { padding: 40px 0 0; }
-footer nav a:hover, footer nav a[aria-current] { color: var(--white); }
 
 /* Entrance: the hero rises in, as on Wibeset. */
 @keyframes rise {
@@ -407,8 +393,9 @@ footer nav a:hover, footer nav a[aria-current] { color: var(--white); }
 }
 
 /* Support, privacy and the other pages: the same left edge as the home page's words. */
-.legal { max-width: calc(794px + 2 * clamp(24px, 7vw, 140px)); padding: 72px clamp(24px, 7vw, 140px) 0; }
-.legal ~ footer { margin-top: 90px; }
+/* On the home page's centred grid (.wrap), its words no wider than a reading column. */
+.legal { max-width: 1320px; margin: 0 auto; padding: 40px clamp(20px, 4vw, 56px) 0; }
+.legal > * { max-width: 860px; }
 /* A guide set like the home page (TV show tracker, movie diary…): its article sits in the left column, beside the phone. */
 .content .legal { max-width: none; padding: 0; }
 .content .legal section h2 { margin-top: 0; }
@@ -489,4 +476,334 @@ footer nav a:hover, footer nav a[aria-current] { color: var(--white); }
   .label { font-size: 13px; letter-spacing: 0.18em; }
   h2 { font-size: 24px; }
   .rows li { grid-template-columns: 1fr; }
+}
+
+/* ————————————————————————————————————————————————————————————————————————————————————————————
+   Home (December 2026): the iOS app's look on the web (../porcom-ios, Encre.swift, PosterGlow.swift and
+   PorcomHalo), laid out like Reliure's new home (../reliure) with Arpente's footer in columns (../arpente).
+   A see-through bar, the hero on the blurred glow of a poster, the seven screens beside one phone that follows
+   the one being read (main.js), two titles as the app's cards with the four verdicts, the features, four sagas
+   as statistics tiles, the guides, the open questions, the other apps and a last call. The bar and the footer
+   (.top, .site-footer) are on every page, written by scripts/chrome.py; the rest is scoped to .home.
+   ———————————————————————————————————————————————————————————————————————————————————————————— */
+
+:root {
+  --surface: #161619; /* the app's Surface, dark */
+  /* One colour per feature, the app's own in dark mode (Encre.swift). */
+  --watching: #ff5a52;
+  --episodes: #34c77b;
+  --verdict: #ff9f2e;
+  --stats: #4ea6ff;
+  --levels: #ffd23f;
+  --library: #b58cff;
+  --sync: #5ad4e6;
+  --share: #ff6fae;
+  --export: #3ddc97;
+  --watchlist: #f08cff;
+}
+
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.home { overflow-x: clip; }
+.home section + section { margin-top: 0; }
+.home h2 { margin: 0 0 40px; font-size: clamp(30px, 3.4vw, 46px); line-height: 1.15; color: var(--white); text-wrap: balance; }
+.home h3 { font-family: var(--serif); font-weight: 400; color: var(--white); }
+
+/* The bar: see-through and blurred, like the app's glass tab bar; on the home page it lies over the hero (.over). */
+.top { position: sticky; top: 0; z-index: 50; -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4); }
+.top.over { margin-bottom: -68px; }
+/* At the top of the page the bar is fully see-through, so the poster's glow runs up to the window's edge; once
+   the page scrolls (main.js adds .is-scrolled) it frosts over what passes beneath. */
+.top { transition: background-color 0.3s ease, -webkit-backdrop-filter 0.3s ease, backdrop-filter 0.3s ease; }
+.js .top:not(.is-scrolled) { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; }
+.top.is-scrolled { background: rgb(10 10 11 / 0.55); }
+/* On the other pages the bar shares the words' left edge, not the home page's centred grid. */
+/* …and the top of the page glows too, more softly than the home page's hero: the same poster colours. */
+body:has(> .top:not(.over))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -80px;
+  left: 0;
+  width: min(1100px, 100%);
+  height: 520px;
+  background:
+    radial-gradient(closest-side at 22% 38%, rgb(31 63 120 / 0.7), transparent),
+    radial-gradient(closest-side at 55% 26%, rgb(200 62 56 / 0.5), transparent),
+    radial-gradient(closest-side at 78% 46%, rgb(214 140 48 / 0.3), transparent);
+  filter: blur(60px);
+  pointer-events: none;
+}
+body:has(> .top:not(.over)) { position: relative; overflow-x: clip; }
+.top-in { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; max-width: 1320px; min-height: 68px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.top-logo { display: flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 20px; color: var(--white); text-decoration: none; }
+.top-logo img { width: 32px; height: 32px; border-radius: 8px; }
+.top nav { display: flex; flex-wrap: wrap; gap: 0 28px; margin-left: auto; font-size: 15px; }
+.top nav a, .top-lang a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; }
+.top nav a:hover, .top-lang a:hover { color: var(--white); }
+.top-lang { display: flex; gap: 10px; font-size: 14px; color: var(--faint); }
+.top-lang [aria-current] { display: inline-flex; align-items: center; color: var(--white); }
+
+/* The white pill of the app's main action (« I watched episode 7 »). */
+.pill { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 28px; border-radius: 999px; background: #fff; color: #0a0a0b; font-size: 17px; font-weight: 600; text-decoration: none; transition: transform 0.2s ease, background-color 0.2s ease; }
+.pill:hover { transform: translateY(-2px); background: rgb(255 255 255 / 0.9); }
+.pill svg { width: 16px; height: 19px; fill: currentColor; }
+.pill.small { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.home .more-link, .hero-blog { color: var(--watching); text-decoration: none; }
+.home .more-link:hover, .hero-blog:hover { text-decoration: underline; text-decoration-color: currentColor; }
+
+.home-split { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 clamp(24px, 3vw, 56px); }
+.home-words { flex: 1 1 440px; min-width: 0; }
+
+/* Hero: the title on the blurred glow of a poster, as on the app's home screen (PosterGlow): a night blue,
+   Porcom's red and the amber of popcorn, fading into the ink. */
+.home .hero { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 28px; padding: 172px 0 96px; }
+.poster-glow { position: absolute; z-index: -1; left: -30%; top: -68px; width: 150%; height: 680px; filter: blur(80px) saturate(1.3); opacity: 0.6; pointer-events: none; }
+.poster-glow span { position: absolute; border-radius: 50%; }
+.poster-glow span:nth-child(1) { left: 4%; top: 0; width: 46%; height: 50%; background: #1f3f78; }
+.poster-glow span:nth-child(2) { left: 38%; top: -6%; width: 34%; height: 42%; background: #c83e38; opacity: 0.85; }
+.poster-glow span:nth-child(3) { left: 60%; top: 26%; width: 30%; height: 36%; background: #d68c30; opacity: 0.6; }
+.poster-glow span:nth-child(4) { left: 22%; top: 40%; width: 40%; height: 30%; background: #7c5cc4; opacity: 0.55; }
+.poster-glow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgb(10 10 11 / 0.7) 75%, var(--bg)); }
+/* « SERIES · SEASON 5 · DISNEY+ »: the app's small spaced capitals over a title. */
+.kicker { font-size: 14px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: rgb(255 255 255 / 0.72); }
+.home .hero h1 { margin: -8px 0 0; max-width: 12em; font-size: clamp(44px, 4.6vw, 72px); line-height: 1.04; }
+.home .swash::after { height: 0.62em; background: var(--watching); opacity: 0.42; animation-delay: 0.5s; }
+.home .lede { max-width: 30em; font-size: 20px; }
+.hero-get { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.hero-blog { font-size: 16px; }
+.hero-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0 28px; margin: 16px 0 0; }
+.hero-facts div + div { padding-left: 28px; border-left: 1px dotted var(--hairline); }
+.hero-facts dt { font-family: var(--serif); font-size: 30px; line-height: 1.12; color: var(--white); white-space: nowrap; }
+.hero-facts dd { margin: 2px 0 0; font-size: 15px; white-space: nowrap; }
+.home .hero > * { animation: rise 0.6s ease-out both; }
+.home .hero > .poster-glow { animation: none; }
+.home .hero > :nth-child(3) { animation-delay: 0.1s; }
+.home .hero > :nth-child(4) { animation-delay: 0.2s; }
+.home .hero > :nth-child(5) { animation-delay: 0.3s; }
+.home .hero > :nth-child(6) { animation-delay: 0.4s; }
+
+/* The seven screens: a two-tone icon (FeatureIcon), its title and its words, a dotted hairline between them. */
+.screens-list { padding: 40px 0 140px; scroll-margin-top: 68px; }
+.steps { margin: 0; padding: 0; list-style: none; border-bottom: 1px dotted var(--hairline); }
+.step { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 4px 18px; padding: 24px 0; border-top: 1px dotted var(--hairline); }
+.step > svg { grid-row: span 2; width: 30px; height: 30px; margin-top: 2px; color: #5e6168; transition: color 0.4s ease; }
+.step h3 { margin: 0; font-size: 24px; line-height: 1.25; }
+.step button { padding: 0; border: 0; background: none; font: inherit; color: var(--muted); text-align: left; cursor: pointer; transition: color 0.3s ease; }
+.step button:hover, .step.is-active button { color: var(--white); }
+.step.is-active > svg { color: var(--c); }
+.step p { max-width: 32em; font-size: 16px; color: var(--muted); }
+html:not(.js) .step button { color: var(--white); cursor: default; }
+.home .shot { display: none; }
+
+/* The phone: 80% of the window's height, on the app's halo (PorcomHalo), whose main glow takes the colour of the
+   screen on show. One dot per screen against its right side (main.js). */
+.phone { position: sticky; top: 68px; flex: 0 1 600px; min-width: 0; margin-right: calc(-1 * clamp(20px, 4vw, 56px) - 5vw); padding-top: 64px; }
+.phone-stage { position: relative; display: grid; place-items: center; height: 80vh; }
+.phone .device { z-index: 1; height: 100%; width: auto; }
+.device picture { display: contents; }
+.phone .device img { position: absolute; top: 0; left: 0; margin: 1.9%; width: 96.2%; height: auto; aspect-ratio: 750 / 1630; opacity: 0; scale: 1.03; transition: opacity 0.5s ease, scale 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.phone .device img.is-active, html:not(.js) .phone .device > :first-child img { opacity: 1; scale: 1; }
+.halo { position: absolute; inset: 6% 4%; filter: blur(70px); opacity: 0.8; animation: drift 16s ease-in-out infinite alternate; pointer-events: none; }
+.halo span { position: absolute; border-radius: 50%; }
+.halo span:nth-child(1) { left: 6%; top: 10%; width: 62%; height: 52%; background: var(--halo, #c83e38); opacity: 0.75; transition: background-color 0.8s ease; }
+.halo span:nth-child(2) { right: 4%; top: 36%; width: 46%; height: 40%; background: #d68c30; opacity: 0.5; }
+.halo span:nth-child(3) { left: 22%; bottom: 4%; width: 54%; height: 36%; background: #7c5cc4; opacity: 0.55; }
+@keyframes drift { 0% { rotate: 0deg; scale: 1; } 50% { rotate: 35deg; scale: 1.12; } 100% { rotate: -30deg; scale: 0.94; } }
+.dots { position: absolute; z-index: 2; top: 50%; left: calc(50% + 18.4vh + 18px); display: flex; flex-direction: column; translate: 0 -50%; }
+.dots button { display: grid; place-items: center; width: 44px; height: 26px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dots button::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: rgb(255 255 255 / 0.22); transition: height 0.3s ease, background-color 0.3s ease; }
+.dots button:hover::before { background: rgb(255 255 255 / 0.5); }
+.dots button[aria-current="true"]::before { height: 22px; background: var(--c); }
+
+/* Tonight: two titles as the app's cards, each on the glow of its poster. */
+.tonight { padding-top: 40px; padding-bottom: 140px; }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px 64px; margin-bottom: 48px; }
+.home .sec-head h2 { margin: 0; max-width: 660px; }
+.sec-head > p { max-width: 400px; color: var(--muted); }
+.title-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px; }
+.title-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 120px 32px 32px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); }
+.title-card::before { content: ""; position: absolute; z-index: -1; inset: -60px -60px 35%; background: radial-gradient(closest-side at 30% 45%, var(--glow), transparent), radial-gradient(closest-side at 75% 30%, var(--glow2), transparent 80%); filter: blur(34px) saturate(1.2); opacity: 0.7; }
+.title-card::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(transparent 15%, var(--surface) 62%); }
+.title-kind { font-size: 13px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(255 255 255 / 0.7); }
+.home .title-card h3 { margin-top: -6px; font-size: clamp(34px, 3.2vw, 44px); line-height: 1.1; }
+.title-meta { font-size: 15px; color: var(--muted); }
+.big-count { display: flex; align-items: baseline; gap: 10px; width: 100%; font-size: 19px; color: var(--muted); }
+.big-count span { font-family: var(--serif); font-size: 84px; line-height: 0.95; color: var(--white); }
+.big-count em { margin-left: auto; font-style: normal; }
+/* The app's progress: a white line, then the rest dotted. */
+.track { position: relative; width: 100%; height: 3px; background: radial-gradient(circle, rgb(255 255 255 / 0.35) 0.6px, transparent 0.9px) left center / 4px 3px repeat-x; }
+.track span { position: absolute; inset: 0 auto 0 0; width: var(--p); border-radius: 99px; background: var(--white); }
+.pace { font-size: 15px; color: var(--muted); }
+.fake-pill { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 54px; margin-top: 8px; border-radius: 999px; background: #fff; color: #0a0a0b; font-size: 17px; font-weight: 600; }
+.fake-pill svg { width: 20px; height: 20px; }
+.verdict-chip { padding: 8px 16px; border-radius: 999px; background: rgb(255 255 255 / 0.08); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); font-size: 16px; font-weight: 600; color: var(--white); }
+.criteria { display: flex; flex-wrap: wrap; gap: 12px 32px; width: 100%; margin: 6px 0 0; padding-top: 18px; border-top: 1px dotted var(--hairline); }
+.criteria dt { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+.criteria dd { margin: 2px 0 0; letter-spacing: 2px; color: var(--levels); }
+.criteria dd span { color: rgb(255 255 255 / 0.18); }
+.quote { margin: 6px 0 0; padding-left: 20px; border-left: 2px solid rgb(240 140 255 / 0.5); font-family: var(--serif); font-size: 19px; line-height: 1.5; color: var(--white); }
+.quote cite { display: block; margin-top: 6px; font-family: var(--sans); font-size: 13px; font-style: normal; color: var(--watchlist); }
+/* The four verdicts of the blog, as the app's chips. */
+.verdicts { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; margin-top: 40px; padding-top: 32px; border-top: 1px dotted var(--hairline); }
+.home .verdicts h3 { font-size: 22px; }
+.verdicts ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.verdicts li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); font-weight: 600; color: var(--white); transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.verdicts li:hover { transform: translateY(-3px) rotate(-2deg); }
+.verdicts li span { font-size: 20px; }
+
+/* The features: a two-tone icon in its own colour, a dotted hairline under each. */
+.features { padding-bottom: 140px; }
+.feature-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); margin: 0; padding: 0; list-style: none; border-top: 1px dotted var(--hairline); }
+.feature-list li { display: flex; align-items: flex-start; gap: 18px; padding: 26px 24px 28px 0; border-bottom: 1px dotted var(--hairline); }
+.feature-list svg { flex: none; width: 30px; height: 30px; }
+.home .feature-list h3 { font-size: 19px; line-height: 1.3; }
+.feature-list p { margin-top: 2px; font-size: 15px; color: var(--muted); }
+
+/* Four sagas as the app's statistics tiles: a big figure in Headland One on a coloured glow. */
+.sagas { padding-bottom: 140px; scroll-margin-top: 68px; }
+.hub-links { display: flex; flex-wrap: wrap; gap: 0 26px; font-size: 16px; }
+.hub-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); text-decoration: none; }
+.hub-links a:hover { color: var(--white); }
+.saga-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.saga-grid a { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 300px; padding: 28px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); text-decoration: none; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.saga-grid a::before { content: ""; position: absolute; z-index: -1; inset: -20% 10% 45% -20%; background: var(--glow); border-radius: 50%; filter: blur(60px); opacity: 0.55; transition: opacity 0.35s ease; }
+.saga-grid a:hover { transform: translateY(-4px); }
+.saga-grid a:hover::before { opacity: 0.8; }
+.saga-n { font-family: var(--serif); font-size: 96px; line-height: 1; color: var(--white); }
+.saga-unit { margin-top: 6px; font-size: 15px; color: var(--muted); }
+.saga-name { margin-top: auto; padding-top: 24px; border-top: 1px dotted var(--hairline); font-family: var(--serif); font-size: 22px; line-height: 1.3; color: var(--white); }
+.saga-meta { font-size: 14px; color: var(--faint); }
+.sagas .more-link { display: inline-block; margin-top: 32px; }
+
+/* Guides and comparisons, in two columns of Wibeset's rows. */
+.guides { padding-bottom: 140px; }
+.guide-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); gap: 0 56px; }
+.guides .rows { max-width: none; border-top: 1px dotted var(--hairline); }
+.guides .rows li { grid-template-columns: 10em minmax(0, 1fr); font-size: 16px; }
+.guides .rows li:last-child { border-bottom: 1px dotted var(--hairline); }
+.guides .rows a { text-decoration: none; }
+.guides .rows a:hover { text-decoration: underline; }
+.guides .rows p { color: var(--muted); }
+
+/* The questions, open, in two columns. */
+.questions { padding-bottom: 140px; scroll-margin-top: 68px; }
+.faq-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); gap: 0 56px; }
+.faq-grid > div { padding: 24px 0 32px; border-top: 1px dotted var(--hairline); }
+.home .faq-grid h3 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; }
+.faq-grid p { font-size: 16px; color: var(--muted); }
+.faq-grid + p { margin-top: 8px; font-size: 16px; color: var(--muted); }
+
+/* The makers' other apps, quietly. */
+.others { padding-bottom: 120px; }
+.home .others h2 { margin-bottom: 24px; font-size: 24px; }
+.home .others .makers-h { margin-top: 56px; }
+.app-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.app-cards a { position: relative; isolation: isolate; overflow: hidden; display: flex; align-items: flex-start; gap: 18px; height: 100%; padding: 22px; border-radius: 22px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06); text-decoration: none; transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s ease; }
+.app-cards a::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: radial-gradient(260px 190px at 0 0, color-mix(in srgb, var(--c) 34%, transparent), color-mix(in srgb, var(--c) 12%, transparent) 45%, transparent 75%); opacity: 0.75; transition: opacity 0.35s ease; pointer-events: none; }
+.app-cards a:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
+.app-cards a:hover::before { opacity: 1; }
+.app-icon { flex: none; width: 64px; height: 64px; border-radius: 15px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(255 255 255 / 0.08); }
+.app-icon.tee rect { fill: color-mix(in srgb, var(--c) 22%, #141416); }
+.app-icon.tee path { fill: color-mix(in srgb, var(--c) 25%, transparent); stroke: var(--c); stroke-width: 2.2; stroke-linejoin: round; }
+.app-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.app-name { font-family: var(--serif); font-size: 19px; color: var(--white); }
+.app-tag { font-size: 15px; line-height: 1.45; color: var(--muted); }
+.app-url { margin-top: 6px; font-size: 13px; letter-spacing: 0.02em; color: var(--c); }
+.app-cards.makers .app-icon { width: 48px; height: 48px; border-radius: 12px; }
+.app-cards.makers a { align-items: center; padding: 18px 22px; }
+
+/* The last call: the app icon on the halo, centred. */
+.last-call { position: relative; display: flex; flex-direction: column; align-items: center; gap: 28px; padding-top: 40px; padding-bottom: 160px; text-align: center; }
+.last-call .halo { inset: 0 auto auto 50%; width: min(760px, 100%); height: 420px; translate: -50% 0; opacity: 0.55; filter: blur(80px); animation: none; }
+.last-call img { position: relative; width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12), 0 24px 60px -12px rgb(200 62 56 / 0.8); }
+.home .last-call h2 { position: relative; max-width: 760px; margin: 12px 0 0; font-size: clamp(40px, 5vw, 72px); }
+.last-call p { position: relative; font-size: 17px; color: var(--muted); }
+.last-call .pill { position: relative; }
+
+/* The footer in columns (Arpente's), on every page (scripts/chrome.py). */
+footer.site-footer { margin-top: 120px; padding: 0 0 48px; }
+.foot-wrap { max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+.home ~ .wrap > .site-footer { margin-top: 0; }
+.site-footer .foot-bottom a { text-decoration: none; }
+.site-footer .foot-bottom p a:hover { text-decoration: underline; }
+.foot-top { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(0, 2.4fr); gap: 40px 56px; }
+.foot-logo { display: inline-flex; align-items: center; gap: 12px; font-family: var(--serif); font-size: 22px; color: var(--white); text-decoration: none; }
+.foot-logo img { width: 36px; height: 36px; border-radius: 9px; }
+.foot-brand p { margin-top: 14px; max-width: 24em; font-size: 15px; line-height: 1.5; color: var(--muted); }
+.foot-brand .pill { margin-top: 22px; }
+.site-footer .foot-top nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; font-size: 15px; }
+.site-footer .foot-title { margin: 0 0 14px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--faint); }
+.site-footer ul { margin: 0; padding: 0; list-style: none; }
+.site-footer li + li { margin-top: 9px; }
+.site-footer .foot-top nav a { display: inline; padding: 0; color: var(--muted); text-decoration: none; }
+.site-footer .foot-top nav a:hover { color: var(--white); }
+.foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; margin-top: 64px; font-size: 14px; color: var(--faint); }
+.site-footer .foot-bottom p { margin: 0; font-size: 14px; color: var(--faint); }
+.site-footer .foot-bottom p a { color: var(--text); }
+.site-footer .foot-lang { display: flex; gap: 18px; font-size: 14px; }
+.site-footer .foot-lang a { padding: 0; color: var(--faint); }
+.site-footer .foot-lang a:hover, .site-footer .foot-lang [aria-current] { color: var(--white); }
+
+.c-watching { color: var(--watching); } .c-episodes { color: var(--episodes); } .c-verdict { color: var(--verdict); }
+.c-stats { color: var(--stats); } .c-levels { color: var(--levels); } .c-share { color: var(--share); }
+.c-export { color: var(--export); } .c-sync { color: var(--sync); }
+
+@media (max-width: 1100px) { .foot-top { grid-template-columns: 1fr; } }
+@media (max-width: 960px) {
+  .top nav { display: none; }
+  .top-lang { margin-left: auto; }
+  .home-split { display: block; }
+  .phone { display: none; }
+  .home .hero { padding: 140px 0 64px; }
+  .home .shot { display: block; width: min(64vw, 280px); margin-top: 24px; }
+  .step button { color: var(--white); cursor: default; }
+  .step > svg { color: var(--c); }
+  .screens-list, .tonight, .features, .sagas, .guides, .questions { padding-bottom: 96px; }
+}
+@media (max-width: 600px) {
+  .top .pill.small { display: none; }
+  .kicker { font-size: 12px; }
+  .hero-facts { gap: 0 16px; }
+  .hero-facts div + div { padding-left: 16px; }
+  .hero-facts dt { font-size: 22px; }
+  .hero-facts dd { font-size: 13px; }
+  .title-card { padding: 96px 24px 24px; }
+  .big-count span { font-size: 64px; }
+  .saga-grid a { min-height: 240px; }
+  .saga-n { font-size: 72px; }
+  .guides .rows li { grid-template-columns: 1fr; }
+  .site-footer .foot-top nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-bottom { flex-direction: column; align-items: flex-start; }
+}
+@media (pointer: coarse) {
+  .site-footer li + li { margin-top: 0; }
+  .site-footer .foot-top nav a, .site-footer .foot-bottom a { display: inline-block; padding-block: 12px; }
+  .site-footer .foot-title { margin-bottom: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .halo, .home .hero > *, .home .swash::after { animation: none; }
+  .phone .device img { transition: none; }
+}
+
+/* The search pages: the words on the left, a card advertising the app on the right (scripts/chrome.py). */
+main.with-ad { display: grid; grid-template-columns: minmax(0, 860px) 340px; justify-content: space-between; column-gap: clamp(40px, 5vw, 72px); max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); }
+main.with-ad .legal { max-width: none; margin: 0; padding: 40px 0 0; }
+.ad { position: sticky; top: 92px; align-self: start; margin-top: 40px; }
+.ad-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 0 28px 28px; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07); text-decoration: none; transition: box-shadow 0.35s ease; }
+.ad-card:hover { box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); }
+.ad-glow { position: absolute; z-index: -1; inset: 0; background: radial-gradient(70% 34% at 22% 8%, rgb(31 63 120 / 0.85), transparent), radial-gradient(55% 30% at 78% 4%, rgb(200 62 56 / 0.7), transparent), radial-gradient(60% 30% at 70% 30%, rgb(214 140 48 / 0.45), transparent); }
+.ad-shot { display: block; align-self: center; width: 72%; height: 260px; margin: 36px 0 8px; overflow: hidden; border-radius: 30px 30px 0 0; box-shadow: 0 0 0 6px #1c1c20, 0 0 0 7px rgb(255 255 255 / 0.1), 0 30px 60px rgb(0 0 0 / 0.5); -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); }
+.ad-shot img { display: block; width: 100%; height: auto; }
+.ad-brand { display: flex; align-items: center; gap: 10px; font-family: var(--serif); font-size: 17px; color: var(--white); }
+.ad-brand img { width: 32px; height: 32px; border-radius: 8px; }
+.ad-title { font-family: var(--serif); font-size: 23px; line-height: 1.3; color: var(--white); }
+.ad-text { font-size: 15px; line-height: 1.5; color: var(--muted); }
+.ad-facts { font-size: 14px; color: var(--muted); }
+.pill, .store { white-space: nowrap; }
+/* The card is narrow: the button takes its width, a little tighter than elsewhere. */
+.ad-card .pill { align-self: stretch; margin-top: 8px; padding: 0 18px; gap: 10px; font-size: 16px; }
+.ad-note { margin-top: 12px; padding: 0 28px; font-size: 13px; color: var(--faint); }
+@media (max-width: 1100px) {
+  main.with-ad { display: block; }
+  .ad { position: static; max-width: 420px; margin-top: 72px; }
 }

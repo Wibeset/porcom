@@ -38,178 +38,292 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <header class="top over">
+    <div class="top-in">
+      <a class="top-logo" href="./"><img src="assets/icon.png" width="32" height="32" alt="">Porcom</a>
+      <nav aria-label="Sections"><a href="#app">The app</a><a href="watch-order/">Movies in order</a><a href="#faq">Questions</a><a href="https://porcom.tumblr.com">The blog</a></nav>
+      <span class="top-lang"><span aria-current="true">EN</span> <a href="fr/" hreflang="fr" lang="fr">FR</a> <a href="es/" hreflang="es" lang="es">ES</a></span>
+      <a class="pill small" href="https://apps.apple.com/app/id6825954523">Get the app</a>
+    </div>
+  </header>
 
-  <div class="split">
-  <main id="main" class="content">
-    <section class="screen hero" data-screen="home">
-      <img class="logo" src="assets/logo-blog.png" width="56" height="56" alt="">
-      <p class="label">Porcom — Movie &amp; TV show journal</p>
-      <h1>A tiny journal for everything you <em class="swash">watch</em>.</h1>
-      <div>
-        <p>Trailers, episodes, verdicts and your hours on screen, all in one place. Free, with no account, no ads and no subscription.</p>
-        <div class="get"><a class="store" href="https://apps.apple.com/app/id6825954523"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5Z"/></svg>Download on the App Store</a></div>
+  <main id="main" class="home">
+    <div class="wrap home-split">
+      <div class="home-words">
+        <section class="hero" aria-labelledby="hero-h">
+          <div class="poster-glow" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <p class="kicker">Movie &amp; TV show journal · iPhone</p>
+          <h1 id="hero-h">A tiny journal for everything you <em class="swash">watch</em>.</h1>
+          <p class="lede">Trailers, episodes, verdicts and your hours on screen, all in one place. Free, with no account, no ads and no subscription.</p>
+          <div class="hero-get"><a class="pill" href="https://apps.apple.com/app/id6825954523"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5Z"/></svg>Download on the App Store</a><a class="hero-blog" href="https://porcom.tumblr.com">Read the blog ›</a></div>
+          <dl class="hero-facts">
+            <div><dt>Free</dt><dd class="c-episodes">no ads, no subscription</dd></div>
+            <div><dt>No account</dt><dd class="c-share">nothing to sign up for</dd></div>
+            <div><dt>CSV</dt><dd class="c-export">Letterboxd export</dd></div>
+          </dl>
+        </section>
+
+        <section id="app" class="screens-list" aria-labelledby="app-h">
+          <h2 id="app-h">Made for movie nights, not for scrolling.</h2>
+          <ol class="steps">
+            <li class="step" data-screen="home" data-halo="#c83e38" style="--c: var(--watching)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <h3><button type="button">Everything you’re watching, in one place.</button></h3>
+              <p>The home screen opens on what you’re watching tonight, over its poster, with the next episode one tap away. Search a title: the poster, summary, cast and trailer come from TMDB.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/home-dark.avif"><img src="assets/screens/en/home-dark.webp" width="750" height="1630" alt="The home screen: what you’re watching tonight" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="step" data-screen="detail" data-halo="#b5532a" style="--c: var(--verdict)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>
+              <h3><button type="button">Every title opens on its trailer.</button></h3>
+              <p>A title’s page holds its trailer, your verdict and your progress, with the services where it’s streaming in Canada.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/detail-dark.avif"><img src="assets/screens/en/detail-dark.webp" width="750" height="1630" alt="A title’s page, with its verdict and progress" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="step" data-screen="update" data-halo="#1e7a4c" style="--c: var(--episodes)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6"/><path d="m7.8 12.3 2.8 2.8 5.6-6.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3><button type="button">Log each episode in a tap.</button></h3>
+              <p>Tap Continue after each episode, or pick the one you’re on. Every update is saved as a viewing session.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/update-dark.avif"><img src="assets/screens/en/update-dark.webp" width="750" height="1630" alt="Logging the episode you’re on" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="step" data-screen="statistics" data-halo="#2a5f9c" style="--c: var(--stats)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6"/><path d="M8 16v-4M12 16V8M16 16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              <h3><button type="button">Your hours on screen, streaks and a yearly goal.</button></h3>
+              <p>Hours on screen, titles watched and streaks, by week, month or year, by platform and by genre, with a goal for the year.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/statistics-dark.avif"><img src="assets/screens/en/statistics-dark.webp" width="750" height="1630" alt="Statistics: hours on screen, titles watched and streak" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="step" data-screen="calendar" data-halo="#16707c" style="--c: var(--sync)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 9h16M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <h3><button type="button">A calendar of everything you watched.</button></h3>
+              <p>Every viewing session lands in your calendar, day by day, poster by poster.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/calendar-dark.avif"><img src="assets/screens/en/calendar-dark.webp" width="750" height="1630" alt="The calendar of what you watched" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="step" data-screen="milestones" data-halo="#8a6a10" style="--c: var(--levels)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.3 6.8 19l1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              <h3><button type="button">Levels, milestones and monthly challenges.</button></h3>
+              <p>Twelve levels from Corn Kernel to Big Screen Legend, milestones to unlock and a challenge each month.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/milestones-dark.avif"><img src="assets/screens/en/milestones-dark.webp" width="750" height="1630" alt="Levels and milestones" loading="lazy" decoding="async"></picture></figure>
+            </li>
+            <li class="step" data-screen="share" data-halo="#a03366" style="--c: var(--share)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="8.5" width="15" height="12.5" rx="3" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v11M8.5 6.5 12 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <h3><button type="button">Share a title or your year, as an image.</button></h3>
+              <p>Your verdict on a title, your calendar or your year on screen, ready for a post or a story.</p>
+              <figure class="device shot"><picture><source type="image/avif" srcset="assets/screens/en/share-dark.avif"><img src="assets/screens/en/share-dark.webp" width="750" height="1630" alt="Sharing a title as an image" loading="lazy" decoding="async"></picture></figure>
+            </li>
+          </ol>
+        </section>
       </div>
-      <figure class="device shot"><img src="assets/screens/en/home-dark.webp" width="750" height="1630" alt="The home screen: what you’re watching tonight" loading="lazy" decoding="async"></figure>
+
+      <!-- The app in dark, captured from the simulator with the blog's demo library (scripts/capture-screens.sh). main.js shows the screen of the step being read. -->
+      <aside class="phone" aria-label="Porcom on iPhone" data-dots="Screens">
+        <div class="phone-stage">
+          <div class="halo" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="device">
+            <picture><source type="image/avif" srcset="assets/screens/en/home-dark.avif"><img src="assets/screens/en/home-dark.webp" width="750" height="1630" alt="The home screen: what you’re watching tonight" data-screen="home" fetchpriority="high" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/screens/en/detail-dark.avif"><img src="assets/screens/en/detail-dark.webp" width="750" height="1630" alt="A title’s page, with its verdict and progress" data-screen="detail" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/screens/en/update-dark.avif"><img src="assets/screens/en/update-dark.webp" width="750" height="1630" alt="Logging the episode you’re on" data-screen="update" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/screens/en/statistics-dark.avif"><img src="assets/screens/en/statistics-dark.webp" width="750" height="1630" alt="Statistics: hours on screen, titles watched and streak" data-screen="statistics" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/screens/en/calendar-dark.avif"><img src="assets/screens/en/calendar-dark.webp" width="750" height="1630" alt="The calendar of what you watched" data-screen="calendar" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/screens/en/milestones-dark.avif"><img src="assets/screens/en/milestones-dark.webp" width="750" height="1630" alt="Levels and milestones" data-screen="milestones" loading="lazy" decoding="async"></picture>
+            <picture><source type="image/avif" srcset="assets/screens/en/share-dark.avif"><img src="assets/screens/en/share-dark.webp" width="750" height="1630" alt="Sharing a title as an image" data-screen="share" loading="lazy" decoding="async"></picture>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Two titles drawn as the app's cards, in words only: no studio posters on the site, their glow stands in for them. -->
+    <section class="wrap tonight" aria-labelledby="tonight-h">
+      <div class="sec-head">
+        <h2 id="tonight-h">One episode before bed counts too.</h2>
+        <p>Porcom has no feed and no followers. It keeps what you watch, the night you watched it, and what you thought of it.</p>
+      </div>
+      <div class="title-cards">
+        <article class="title-card" style="--glow: #2b4f8a; --glow2: #8a9bb5">
+          <p class="title-kind">Series · Season 5 · Disney+</p>
+          <h3>The Bear</h3>
+          <p class="big-count"><span>6</span> / 10 episodes <em class="c-stats">60%</em></p>
+          <div class="track" style="--p: 60%" aria-hidden="true"><span></span></div>
+          <p class="pace">4 episodes to go · about 3 evenings at your pace</p>
+          <span class="fake-pill" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>I watched episode 7</span>
+        </article>
+        <article class="title-card" style="--glow: #a8642a; --glow2: #5a3a7a">
+          <p class="title-kind">Movie · 2024 · Friday night</p>
+          <h3>Dune: Part Two</h3>
+          <p class="title-meta">Denis Villeneuve · Science fiction · 2 h 46</p>
+          <span class="verdict-chip">🔥 Devoured!</span>
+          <dl class="criteria">
+            <div><dt>Visuals</dt><dd class="stars" role="img" aria-label="5 out of 5">★★★★★</dd></div>
+            <div><dt>Soundtrack</dt><dd class="stars" role="img" aria-label="5 out of 5">★★★★★</dd></div>
+            <div><dt>Ending</dt><dd class="stars" role="img" aria-label="4 out of 5">★★★★<span>★</span></dd></div>
+          </dl>
+          <blockquote class="quote">“May thy knife chip and shatter.”<cite>Line saved from the subtitles</cite></blockquote>
+        </article>
+      </div>
+      <div class="verdicts" aria-labelledby="verdicts-h">
+        <h3 id="verdicts-h">Four verdicts, straight from <a href="https://porcom.tumblr.com">the blog</a>.</h3>
+        <ul>
+          <li><span>👎</span>Meh</li>
+          <li><span>👍</span>Liked</li>
+          <li><span>❤️</span>Loved it!</li>
+          <li><span>🔥</span>Devoured!</li>
+        </ul>
+      </div>
     </section>
-    <section class="screen" data-screen="home">
-      <h2>Everything you’re watching, in one place.</h2>
-      <p>The home screen shows what you’re watching tonight. Search a title: the poster, summary, cast and trailer come from TMDB.</p>
-    </section>
-    <section class="screen" data-screen="detail">
-      <h2>Every title opens on its trailer.</h2>
-      <p>A title’s page holds its trailer, your verdict and your progress, with the services where it’s streaming in Canada.</p>
-      <figure class="device shot"><img src="assets/screens/en/detail-dark.webp" width="750" height="1630" alt="A title’s page, with its verdict and progress" loading="lazy" decoding="async"></figure>
-    </section>
-    <section class="screen" data-screen="update">
-      <h2>Log each episode in a tap.</h2>
-      <p>Tap Continue after each episode, or pick the one you’re on. Every update is saved as a viewing session.</p>
-      <figure class="device shot"><img src="assets/screens/en/update-dark.webp" width="750" height="1630" alt="Logging the episode you’re on" loading="lazy" decoding="async"></figure>
-    </section>
-    <section class="screen" data-screen="statistics">
-      <h2>Your hours on screen, streaks and a yearly goal.</h2>
-      <p>Hours on screen, titles watched and your streak, with a goal for the year.</p>
-      <figure class="device shot"><img src="assets/screens/en/statistics-dark.webp" width="750" height="1630" alt="Statistics: hours on screen, titles watched and streak" loading="lazy" decoding="async"></figure>
-    </section>
-    <section class="screen" data-screen="calendar">
-      <h2>A calendar of everything you watched.</h2>
-      <p>Every viewing session lands in your calendar, day by day.</p>
-      <figure class="device shot"><img src="assets/screens/en/calendar-dark.webp" width="750" height="1630" alt="The calendar of what you watched" loading="lazy" decoding="async"></figure>
-    </section>
-    <section class="screen" data-screen="milestones">
-      <h2>Levels, milestones and monthly challenges.</h2>
-      <p>Twelve levels to climb, milestones to unlock and a challenge each month.</p>
-      <figure class="device shot"><img src="assets/screens/en/milestones-dark.webp" width="750" height="1630" alt="Levels and milestones" loading="lazy" decoding="async"></figure>
-    </section>
-    <section class="screen" data-screen="share">
-      <h2>Share a title or your year, as an image.</h2>
-      <p>Your verdict on a title, or your year on screen, ready for a post or a story.</p>
-      <figure class="device shot"><img src="assets/screens/en/share-dark.webp" width="750" height="1630" alt="Sharing a title as an image" loading="lazy" decoding="async"></figure>
-    </section>
-    <section>
-      <h2>All the features.</h2>
-      <ul class="rows">
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #ff5a52" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5" fill="currentColor" fill-opacity=".22"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>Trailers</h3><p>Every title opens on its trailer</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #34c77b" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".22"/><path d="m7.8 12.3 2.8 2.8 5.6-6.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Episodes</h3><p>One tap after each episode</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #ff9f2e" aria-hidden="true"><path d="M12 21c4.4 0 7-2.8 7-6.4 0-4.4-4-6.6-5-11.1-2.3 2-3.4 4.2-3.3 6.4C9 9 8.2 7.6 8.1 6.3 6 8 5 10.6 5 14.6 5 18.2 7.6 21 12 21Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Verdicts</h3><p>Meh, Liked, Loved it!, Devoured!</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #4ea6ff" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" fill-opacity=".2"/><path d="M8 16v-4M12 16V8M16 16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Statistics</h3><p>Hours, streaks and a yearly goal</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #ffd23f" aria-hidden="true"><path d="m12 3 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.5 6.7 19.4l1.1-6-4.4-4.1 6-.8z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Levels</h3><p>Twelve levels and a monthly challenge</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #b58cff" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3.2" fill="currentColor" fill-opacity=".2"/><rect x="8.5" y="10.5" width="7" height="5.5" rx="1.4" fill="currentColor"/></svg>Widgets</h3><p>Your next episode on the Lock Screen</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #5ad4e6" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 8.6 5.2 5.2 0 0 0 7 19Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>iCloud sync</h3><p>Your journal in your private iCloud</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #ff6fae" aria-hidden="true"><rect x="4.5" y="8.5" width="15" height="12.5" rx="3" fill="currentColor" fill-opacity=".22"/><path d="M12 3v11M8.5 6.5 12 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</h3><p>A title or your year, as an image</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #3ddc97" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".22"/><path d="M12 17v-6M9.5 13.5 12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Letterboxd</h3><p>Export the movies you’ve watched</p></li>
-        <li><h3 class="name"><svg class="icon" viewBox="0 0 24 24" style="color: #ff5a52" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".22"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.2 0-2.3-.5-2.9-1.3M12 6.5v1.5M12 16v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Free</h3><p>No account, no ads, no subscription</p></li>
+
+    <section class="wrap features" aria-labelledby="features-h">
+      <h2 id="features-h">Everything Porcom does.</h2>
+      <ul class="feature-list">
+        <li><svg viewBox="0 0 24 24" style="color: #ff5a52" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3.5" fill="currentColor" fill-opacity=".22"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg><div><h3>Trailers</h3><p>Every title opens on its trailer</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #34c77b" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".22"/><path d="m7.8 12.3 2.8 2.8 5.6-6.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Episodes</h3><p>One tap after each episode</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #ff9f2e" aria-hidden="true"><path d="M12 21c4.4 0 7-2.8 7-6.4 0-4.4-4-6.6-5-11.1-2.3 2-3.4 4.2-3.3 6.4C9 9 8.2 7.6 8.1 6.3 6 8 5 10.6 5 14.6 5 18.2 7.6 21 12 21Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div><h3>Verdicts</h3><p>Meh, Liked, Loved it!, Devoured!</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #4ea6ff" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="currentColor" fill-opacity=".2"/><path d="M8 16v-4M12 16V8M16 16v-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><div><h3>Statistics</h3><p>Hours, streaks and a yearly goal</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #ffd23f" aria-hidden="true"><path d="m12 3 2.6 5.5 6 .8-4.4 4.1 1.1 6L12 16.5 6.7 19.4l1.1-6-4.4-4.1 6-.8z" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div><h3>Levels</h3><p>Twelve levels and a monthly challenge</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #f08cff" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg><div><h3>Spotted</h3><p>What caught your eye in a trailer</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #b58cff" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3.2" fill="currentColor" fill-opacity=".2"/><rect x="8.5" y="10.5" width="7" height="5.5" rx="1.4" fill="currentColor"/></svg><div><h3>Widgets</h3><p>Your next episode on the Lock Screen</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #5ad4e6" aria-hidden="true"><path d="M7 19h10.5a4.5 4.5 0 0 0 .6-8.96A6.5 6.5 0 0 0 5.6 8.6 5.2 5.2 0 0 0 7 19Z" fill="currentColor" fill-opacity=".25" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><div><h3>iCloud sync</h3><p>Your journal in your private iCloud</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #ff6fae" aria-hidden="true"><rect x="4.5" y="8.5" width="15" height="12.5" rx="3" fill="currentColor" fill-opacity=".22"/><path d="M12 3v11M8.5 6.5 12 3l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Share</h3><p>A title or your year, as an image</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #3ddc97" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" fill="currentColor" fill-opacity=".22"/><path d="M12 17v-6M9.5 13.5 12 11l2.5 2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h3>Letterboxd</h3><p>Export the movies you’ve watched</p></div></li>
+        <li><svg viewBox="0 0 24 24" style="color: #34c77b" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".22"/><path d="M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.6 0-2.8.8-2.8 2s1.2 1.7 2.8 2 2.8.8 2.8 2-1.2 2-2.8 2c-1.2 0-2.3-.5-2.9-1.3M12 6.5v1.5M12 16v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><div><h3>Free</h3><p>No account, no ads, no subscription</p></div></li>
       </ul>
     </section>
-    <section aria-labelledby="faq-heading">
-      <h2 id="faq-heading">Frequently asked questions.</h2>
-      <div class="faq-list">
-        <details>
-          <summary><h3>Is Porcom free?</h3></summary>
-          <p>Yes. Porcom is free, with no ads, no subscription and no account.</p>
-        </details>
-        <details>
-          <summary><h3>Do I need an account?</h3></summary>
-          <p>No. Porcom works without an account or sign-up. Your journal is stored on your iPhone and synced with your private iCloud, which we can’t access.</p>
-        </details>
-        <details>
-          <summary><h3>How do I add a movie or a series?</h3></summary>
-          <p>Search by title: the poster, summary, cast and trailer come from TMDB. A series is added one season at a time, each with its own poster and verdict. You can also type a title in by hand.</p>
-        </details>
-        <details>
-          <summary><h3>How do I keep track of where I am in a series?</h3></summary>
-          <p>Tap Continue after each episode, or pick the episode you’re on. Every update is saved as a viewing session, which feeds your statistics, your calendar and your streak.</p>
-        </details>
-        <details>
-          <summary><h3>Why verdicts instead of stars?</h3></summary>
-          <p>Because they come from <a href="https://porcom.tumblr.com">the Porcom blog</a>, where every post is a trailer, a title and a verdict: 👎 Meh, 👍 Liked, ❤️ Loved it! and 🔥 Devoured!. To go further, rate the script, characters, acting, directing, visuals, soundtrack and ending from one to five stars.</p>
-        </details>
-        <details>
-          <summary><h3>Where can I watch a title?</h3></summary>
-          <p>Each title’s page shows the subscription services where it’s available in Canada, from JustWatch data provided by TMDB.</p>
-        </details>
-        <details>
-          <summary><h3>What if I change iPhones?</h3></summary>
-          <p>Your journal syncs with your iCloud and comes back on your new iPhone. You can also export a Porcom backup file at any time and restore it on another iPhone.</p>
-        </details>
-        <details>
-          <summary><h3>Can I export to Letterboxd?</h3></summary>
-          <p>Yes. Porcom exports the movies you’ve watched to a CSV file in Letterboxd’s import format, with the date you watched, your verdict and your notes. Series stay in the Porcom backup.</p>
-        </details>
-        <details>
-          <summary><h3>Is Porcom available on Android?</h3></summary>
-          <p>No. Porcom is available for iPhone, in English and French.</p>
-        </details>
+
+    <!-- Four sagas as the app's statistics tiles: a big figure in Headland One, no posters. Figures from watch-order/. -->
+    <section id="sagas" class="wrap sagas" aria-labelledby="sagas-h">
+      <div class="sec-head">
+        <h2 id="sagas-h">Watch the sagas in the right order.</h2>
+        <nav class="hub-links" aria-label="Guides"><a href="watch-order/">Movies in order</a><a href="where-to-watch/">Where to watch</a><a href="year-in-review/">Year in review</a></nav>
       </div>
-      <p class="faq-more">More questions? <a href="support/">Visit Support</a>.</p>
-    </section>
-    <section>
-      <h2>Guides.</h2>
-      <ul class="rows">
-        <li><span class="name"><a href="tv-show-tracker/">TV show tracker</a></span><p>Follow every series, episode by episode</p></li>
-        <li><span class="name"><a href="movie-diary/">Movie diary</a></span><p>The date, the verdict and every rewatch</p></li>
-        <li><span class="name"><a href="watchlist-app/">Watchlist</a></span><p>Titles to watch, spotted in a trailer</p></li>
-        <li><span class="name"><a href="year-in-review/">Year in review</a></span><p>Your year on screen, ready to share</p></li>
-        <li><span class="name"><a href="where-to-watch/">Where to watch</a></span><p>Streaming services in Canada</p></li>
-        <li><span class="name"><a href="watch-order/">Movies in order</a></span><p>Marvel, Star Wars and ten more sagas</p></li>
-        <li><span class="name"><a href="tv-time-alternative/">TV Time alternative</a></span><p>TV Time shut down: keep tracking your shows</p></li>
-        <li><span class="name"><a href="letterboxd-alternative/">Letterboxd alternative</a></span><p>Movies and series, in private</p></li>
-        <li><span class="name"><a href="trakt-alternative/">Trakt alternative</a></span><p>No account, no subscription</p></li>
-        <li><span class="name"><a href="serializd-alternative/">Serializd alternative</a></span><p>Movies too, without a social feed</p></li>
-        <li><span class="name"><a href="simkl-alternative/">Simkl alternative</a></span><p>No account to sync, no ads</p></li>
-        <li><span class="name"><a href="justwatch-alternative/">JustWatch alternative</a></span><p>A journal, not just a streaming guide</p></li>
-        <li><span class="name"><a href="imdb-alternative/">IMDb alternative</a></span><p>Your watch history, beyond a watchlist</p></li>
-        <li><span class="name"><a href="betaseries-alternative/">BetaSeries alternative</a></span><p>Series and movies in French, in private</p></li>
-        <li><span class="name"><a href="sequel-alternative/">Sequel alternative</a></span><p>Made for movies and series only</p></li>
-        <li><span class="name"><a href="sofa-time-alternative/">Sofa Time alternative</a></span><p>Free, with trailers first</p></li>
-        <li><span class="name"><a href="whats-new/">What’s new</a></span><p>Every version of Porcom</p></li>
+      <ul class="saga-grid">
+        <li><a href="watch-order/marvel/" style="--glow: #b3262c"><span class="saga-n">38</span><span class="saga-unit">movies · 83 h</span><span class="saga-name">Marvel</span><span class="saga-meta">2008–2026</span></a></li>
+        <li><a href="watch-order/star-wars/" style="--glow: #c79a2a"><span class="saga-n">12</span><span class="saga-unit">movies · 27 h</span><span class="saga-name">Star Wars</span><span class="saga-meta">1977–2026</span></a></li>
+        <li><a href="watch-order/harry-potter/" style="--glow: #6b4fb0"><span class="saga-n">11</span><span class="saga-unit">movies · 26 h</span><span class="saga-name">Harry Potter</span><span class="saga-meta">2001–2022</span></a></li>
+        <li><a href="watch-order/james-bond/" style="--glow: #2a6f8a"><span class="saga-n">25</span><span class="saga-unit">movies · 53 h</span><span class="saga-name">James Bond</span><span class="saga-meta">1962–2021</span></a></li>
       </ul>
+      <a class="more-link" href="watch-order/">All 12 sagas in order ›</a>
     </section>
-    <!-- Friendly ads: the makers' other apps (Arpente, Reliure, Dernier Verre, Coutume) and the Omnomnom tees on Threadless, then Wibeset's web products. -->
-    <section>
+
+    <section class="wrap guides" aria-labelledby="guides-h">
+      <h2 id="guides-h">Guides and comparisons.</h2>
+      <div class="guide-cols">
+        <ul class="rows">
+          <li><span class="name"><a href="tv-show-tracker/">TV show tracker</a></span><p>Follow every series, episode by episode</p></li>
+          <li><span class="name"><a href="movie-diary/">Movie diary</a></span><p>The date, the verdict and every rewatch</p></li>
+          <li><span class="name"><a href="watchlist-app/">Watchlist</a></span><p>Titles to watch, spotted in a trailer</p></li>
+          <li><span class="name"><a href="year-in-review/">Year in review</a></span><p>Your year on screen, ready to share</p></li>
+          <li><span class="name"><a href="where-to-watch/">Where to watch</a></span><p>Streaming services in Canada</p></li>
+          <li><span class="name"><a href="watch-order/">Movies in order</a></span><p>Marvel, Star Wars and ten more sagas</p></li>
+          <li><span class="name"><a href="whats-new/">What’s new</a></span><p>Every version of Porcom</p></li>
+        </ul>
+        <ul class="rows">
+          <li><span class="name"><a href="tv-time-alternative/">TV Time</a></span><p>TV Time shut down: keep tracking your shows</p></li>
+          <li><span class="name"><a href="letterboxd-alternative/">Letterboxd</a></span><p>Movies and series, in private</p></li>
+          <li><span class="name"><a href="trakt-alternative/">Trakt</a></span><p>No account, no subscription</p></li>
+          <li><span class="name"><a href="serializd-alternative/">Serializd</a></span><p>Movies too, without a social feed</p></li>
+          <li><span class="name"><a href="simkl-alternative/">Simkl</a></span><p>No account to sync, no ads</p></li>
+          <li><span class="name"><a href="justwatch-alternative/">JustWatch</a></span><p>A journal, not just a streaming guide</p></li>
+          <li><span class="name"><a href="imdb-alternative/">IMDb</a></span><p>Your watch history, beyond a watchlist</p></li>
+          <li><span class="name"><a href="betaseries-alternative/">BetaSeries</a></span><p>Series and movies in French, in private</p></li>
+          <li><span class="name"><a href="sequel-alternative/">Sequel</a></span><p>Made for movies and series only</p></li>
+          <li><span class="name"><a href="sofa-time-alternative/">Sofa Time</a></span><p>Free, with trailers first</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="faq" class="wrap questions" aria-labelledby="faq-h">
+      <h2 id="faq-h">Before the opening credits.</h2>
+      <div class="faq-grid">
+        <div><h3>Is Porcom free?</h3><p>Yes. Porcom is free, with no ads, no subscription and no account.</p></div>
+        <div><h3>Do I need an account?</h3><p>No. Porcom works without an account or sign-up. Your journal is stored on your iPhone and synced with your private iCloud, which we can’t access.</p></div>
+        <div><h3>How do I add a movie or a series?</h3><p>Search by title: the poster, summary, cast and trailer come from TMDB. A series is added one season at a time, each with its own poster and verdict. You can also type a title in by hand.</p></div>
+        <div><h3>How do I keep track of where I am in a series?</h3><p>Tap Continue after each episode, or pick the episode you’re on. Every update is saved as a viewing session, which feeds your statistics, your calendar and your streak.</p></div>
+        <div><h3>Why verdicts instead of stars?</h3><p>Because they come from <a href="https://porcom.tumblr.com">the Porcom blog</a>, where every post is a trailer, a title and a verdict: 👎 Meh, 👍 Liked, ❤️ Loved it! and 🔥 Devoured!. To go further, rate the script, characters, acting, directing, visuals, soundtrack and ending from one to five stars.</p></div>
+        <div><h3>Where can I watch a title?</h3><p>Each title’s page shows the subscription services where it’s available in Canada, from JustWatch data provided by TMDB.</p></div>
+        <div><h3>What if I change iPhones?</h3><p>Your journal syncs with your iCloud and comes back on your new iPhone. You can also export a Porcom backup file at any time and restore it on another iPhone.</p></div>
+        <div><h3>Can I export to Letterboxd?</h3><p>Yes. Porcom exports the movies you’ve watched to a CSV file in Letterboxd’s import format, with the date you watched, your verdict and your notes. Series stay in the Porcom backup.</p></div>
+        <div><h3>Is Porcom available on Android?</h3><p>No. Porcom is available for iPhone, in English and French.</p></div>
+      </div>
+      <p>More questions? <a href="support/">Visit Support</a>.</p>
+    </section>
+
+    <!-- Friendly ads: the makers' other apps (Arpente, Reliure, Dernier Verre, Coutume, L’autre nuit) and the Omnomnom tees on Threadless, then Wibeset's web products. -->
+    <section class="wrap others" aria-label="Wibeset">
       <h2>You may also like.</h2>
-      <ul class="rows">
-        <li><span class="name"><a href="https://arpente.app/">Arpente</a></span><p>Every step tells a story</p></li>
-        <li><span class="name"><a href="https://reliure.me/">Reliure</a></span><p>Your reading life, bound together</p></li>
-        <li><span class="name"><a href="https://dernierverre.app/">Dernier Verre</a></span><p>One more, perfectly mixed</p></li>
-        <li><span class="name"><a href="https://coutume.app/">Coutume</a></span><p>Keep your habits, one day at a time</p></li>
-        <li><span class="name"><a href="https://lautrenuit.app/">L’autre nuit</a></span><p>Catch your dreams before they fade</p></li>
-        <li><span class="name"><a href="https://omnomnom.threadless.com/" target="_blank" rel="noopener">Omnomnom</a></span><p>Typographic tees with a sense of humor, printed and shipped by Threadless</p></li>
+      <ul class="app-cards">
+        <li style="--c: #5fbf86"><a href="https://arpente.app/"><img class="app-icon" src="assets/ads/arpente-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">Arpente</span><span class="app-tag">Every step tells a story</span><span class="app-url">arpente.app ›</span></span></a></li>
+        <li style="--c: #7fb2e5"><a href="https://reliure.me/"><img class="app-icon" src="assets/ads/reliure-icon-dark.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">Reliure</span><span class="app-tag">Your reading life, bound together</span><span class="app-url">reliure.me ›</span></span></a></li>
+        <li style="--c: #ff6a3d"><a href="https://dernierverre.app/"><img class="app-icon" src="assets/ads/dernierverre-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">Dernier Verre</span><span class="app-tag">One more, perfectly mixed</span><span class="app-url">dernierverre.app ›</span></span></a></li>
+        <li style="--c: #ffb04a"><a href="https://coutume.app/"><img class="app-icon" src="assets/ads/coutume-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">Coutume</span><span class="app-tag">Keep your habits, one day at a time</span><span class="app-url">coutume.app ›</span></span></a></li>
+        <li style="--c: #b58cff"><a href="https://lautrenuit.app/"><img class="app-icon" src="assets/ads/lautrenuit-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">L’autre nuit</span><span class="app-tag">Catch your dreams before they fade</span><span class="app-url">lautrenuit.app ›</span></span></a></li>
+        <li style="--c: #ff6fae"><a href="https://omnomnom.threadless.com/" target="_blank" rel="noopener"><svg class="app-icon tee" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14"/><path d="M24 16l-10 5-5 10 7 4 3-4v21h26V31l3 4 7-4-5-10-10-5c-1 4-4 6-8 6s-7-2-8-6Z"/></svg><span class="app-text"><span class="app-name">Omnomnom</span><span class="app-tag">Typographic tees with a sense of humor, printed and shipped by Threadless</span><span class="app-url">threadless.com ›</span></span></a></li>
+      </ul>
+      <h2 class="makers-h">From the same makers.</h2>
+      <ul class="app-cards makers">
+        <li style="--c: #34c77b"><a href="https://puuun.ch/"><img class="app-icon" src="assets/ads/puuunch-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">Puuunch</span><span class="app-tag">Time tracking and timesheets for small teams.</span><span class="app-url">puuun.ch ›</span></span></a></li>
+        <li style="--c: #d9d9de"><a href="https://makearesu.me/"><img class="app-icon" src="assets/ads/makearesume-icon.png" width="64" height="64" alt="" loading="lazy" decoding="async"><span class="app-text"><span class="app-name">Make a resume</span><span class="app-tag">Make a resume in 5 minutes</span><span class="app-url">makearesu.me ›</span></span></a></li>
       </ul>
     </section>
-    <section>
-      <h2>From the same makers.</h2>
-      <ul class="rows">
-        <li><span class="name"><a href="https://puuun.ch/">Puuunch</a></span><p>Time tracking and timesheets for small teams.</p></li>
-        <li><span class="name"><a href="https://makearesu.me/">Make a resume</a></span><p>Make a resume in 5 minutes</p></li>
-      </ul>
+
+    <section class="wrap last-call" aria-labelledby="last-h">
+      <div class="halo" aria-hidden="true"><span></span><span></span><span></span></div>
+      <img src="assets/icon.png" width="120" height="120" alt="" loading="lazy" decoding="async">
+      <h2 id="last-h">Tonight’s episode deserves a verdict.</h2>
+      <p><span class="c-episodes">Free</span> · <span class="c-watching">iPhone</span> · <span class="c-levels">English, French and Spanish</span></p>
+      <a class="pill" href="https://apps.apple.com/app/id6825954523"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5Z"/></svg>Download on the App Store</a>
     </section>
-    <footer>
-      <nav aria-label="Footer">
-        <a href="https://apps.apple.com/app/id6825954523">App Store ↗</a>
-        <a href="support/">Support</a>
-        <a href="privacy/">Privacy</a>
-        <a href="whats-new/">What’s new</a>
-        <a href="https://porcom.tumblr.com">The blog ↗</a>
-        <a href="fr/" hreflang="fr" lang="fr">Français</a>
-        <a href="es/" hreflang="es" lang="es">Español</a>
-      </nav>
-      <p>Made with <svg class="heart" viewBox="0 0 24 22" role="img" aria-label="love"><path d="M12 21.6 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.3 0c2 0 4 .9 5.7 2.5C13.7.9 15.7 0 17.7 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7Z"/></svg> by <a href="https://wibeset.ca">Wibeset</a>. Developed in Canada.</p>
-    </footer>
   </main>
 
-  <!-- The app in dark, captured from the simulator with the blog's demo library (scripts/capture-screens.sh). main.js shows the screen of the section being read. -->
-  <aside class="preview" aria-label="Porcom on iPhone">
-    <div class="device">
-      <img src="assets/screens/en/home-dark.webp" width="750" height="1630" alt="The home screen: what you’re watching tonight" data-screen="home" fetchpriority="high" decoding="async">
-      <img src="assets/screens/en/detail-dark.webp" width="750" height="1630" alt="A title’s page, with its verdict and progress" data-screen="detail" loading="lazy" decoding="async">
-      <img src="assets/screens/en/update-dark.webp" width="750" height="1630" alt="Logging the episode you’re on" data-screen="update" loading="lazy" decoding="async">
-      <img src="assets/screens/en/statistics-dark.webp" width="750" height="1630" alt="Statistics: hours on screen, titles watched and streak" data-screen="statistics" loading="lazy" decoding="async">
-      <img src="assets/screens/en/calendar-dark.webp" width="750" height="1630" alt="The calendar of what you watched" data-screen="calendar" loading="lazy" decoding="async">
-      <img src="assets/screens/en/milestones-dark.webp" width="750" height="1630" alt="Levels and milestones" data-screen="milestones" loading="lazy" decoding="async">
-      <img src="assets/screens/en/share-dark.webp" width="750" height="1630" alt="Sharing a title as an image" data-screen="share" loading="lazy" decoding="async">
-    </div>
-  </aside>
+  <!-- footer: scripts/chrome.py -->
+  <div class="wrap">
+    <footer class="site-footer">
+      <div class="foot-top">
+        <div class="foot-brand">
+          <a class="foot-logo" href="./"><img src="assets/icon.png" width="36" height="36" alt="" loading="lazy" decoding="async">Porcom</a>
+          <p>A tiny journal for everything you watch, for iPhone. No account, no ads and no subscription.</p>
+          <a class="pill small" href="https://apps.apple.com/app/id6825954523"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 4.9c.7-.9 1.2-2.1 1.1-3.3-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.3-.6 3-1.5Z"/></svg>Download on the App Store</a>
+        </div>
+        <nav aria-label="Footer">
+          <div>
+            <p class="foot-title">Watching</p>
+            <ul>
+              <li><a href="watch-order/">Movies in order</a></li>
+              <li><a href="where-to-watch/">Where to watch</a></li>
+              <li><a href="tv-show-tracker/">TV show tracker</a></li>
+              <li><a href="movie-diary/">Movie diary</a></li>
+              <li><a href="watchlist-app/">Watchlist</a></li>
+              <li><a href="year-in-review/">Year in review</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="foot-title">Compare</p>
+            <ul>
+              <li><a href="tv-time-alternative/">TV Time alternative</a></li>
+              <li><a href="letterboxd-alternative/">Letterboxd alternative</a></li>
+              <li><a href="trakt-alternative/">Trakt alternative</a></li>
+              <li><a href="serializd-alternative/">Serializd alternative</a></li>
+              <li><a href="simkl-alternative/">Simkl alternative</a></li>
+              <li><a href="justwatch-alternative/">JustWatch alternative</a></li>
+              <li><a href="imdb-alternative/">IMDb alternative</a></li>
+              <li><a href="betaseries-alternative/">BetaSeries alternative</a></li>
+              <li><a href="sequel-alternative/">Sequel alternative</a></li>
+              <li><a href="sofa-time-alternative/">Sofa Time alternative</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="foot-title">The app</p>
+            <ul>
+              <li><a href="whats-new/">What’s new</a></li>
+              <li><a href="https://porcom.tumblr.com">The blog ↗</a></li>
+              <li><a href="support/">Support</a></li>
+              <li><a href="privacy/">Privacy</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+      <div class="foot-bottom">
+        <p>Made with <svg class="heart" viewBox="0 0 24 22" role="img" aria-label="love"><path d="M12 21.6 10.3 20C4.2 14.5 0 10.8 0 6.3 0 2.7 2.8 0 6.3 0c2 0 4 .9 5.7 2.5C13.7.9 15.7 0 17.7 0 21.2 0 24 2.7 24 6.3c0 4.5-4.2 8.2-10.3 13.7Z"/></svg> by <a href="https://wibeset.ca">Wibeset</a>. Developed in Canada.</p>
+        <nav class="foot-lang" aria-label="Language"><span aria-current="true">English</span><a href="fr/" hreflang="fr" lang="fr">Français</a><a href="es/" hreflang="es" lang="es">Español</a></nav>
+      </div>
+    </footer>
   </div>
+  <!-- /footer -->
 
   <script src="assets/main.js" defer></script>
 </body>

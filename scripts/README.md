@@ -1,9 +1,18 @@
 # Travailler sur le site de Porcom
 
 Du HTML statique, une feuille de style et un petit script, publiés par GitHub Pages. Le design, en mode sombre
-seulement, reprend celui de Reliure (`../reliure`) : titres en Headland One (hébergée dans `assets/fonts/`),
-texte en Helvetica, et un accueil en deux colonnes, les mots à gauche, un grand iPhone à droite dont l’écran
-suit la section lue. Le rouge de Porcom sert au trait de surligneur du titre, au halo et aux anneaux de focus.
+seulement, porte sur le web le langage « Encre » de l’app (`../porcom-ios`, `Encre.swift`, `PosterGlow.swift`,
+`PorcomHalo`), mis en page comme le nouveau Reliure (`../reliure`) avec le pied de page en colonnes d’Arpente
+(`../arpente`) : titres en Headland One (hébergée dans `assets/fonts/`), texte en Helvetica, une couleur par
+fonction (celles de l’app), icônes bicolores, filets pointillés, gros bouton blanc.
+
+Chaque page s’ouvre sur une barre transparente (logo, sections de l’accueil, langues, « Get the app ») qui se
+givre au défilement, sur la lueur d’une affiche (bleu nuit, rouge Porcom, ambre), et finit par le pied de page en
+colonnes. Les deux sont écrits par `scripts/chrome.py`. L’accueil, dans les trois langues : le titre sur la lueur,
+les sept écrans à côté d’un iPhone collant dont l’écran et le halo suivent l’étape lue, deux titres comme les
+cartes de l’app (sans affiches de studio : leur lueur en tient lieu) avec les quatre verdicts, les fonctions,
+quatre sagas en tuiles de statistiques, guides et comparatifs, la FAQ ouverte, les autres apps et un dernier
+appel.
 
 ## Pages
 
@@ -45,17 +54,24 @@ l’app, avec des espaces insécables avant `? ! : ;` et dans les « guillemets 
 
 ## Au quotidien
 
+- **Barre et pied de page** : `python3 scripts/chrome.py` les remet sur toutes les pages, dans leur langue (lue
+  dans `<html lang>`, les autres langues dans les `hreflang`). À relancer après avoir ajouté une page ou changé
+  leurs liens, qui sont dans le script ; il remplace ce qu’il a écrit. Il pose aussi, à droite des pages de
+  recherche (films dans l’ordre et alternatives), une carte qui fait la pub de l’app (`.ad`) ; les pages qui parlent
+  de l’app elle-même gardent le téléphone (`.preview`).
 - **Sagas dans l’ordre** : `python3 scripts/make-sagas.py` écrit le hub et les douze fiches dans les trois
-  langues, les ajoute à `sitemap.xml` et à `llms.txt`, et ajoute le hub aux Guides du pied de page des autres
-  pages. Les films (année, durée TMDB en version cinéma, titres québécois et espagnols) sont dans
+  langues, avec la barre et le pied de page (`chrome.py`), et les ajoute à `sitemap.xml` et à `llms.txt`. Les films (année, durée TMDB en version cinéma, titres québécois et espagnols) sont dans
   `scripts/sagas/films.py`, le texte dans `scripts/sagas/{en,fr,es}.py`. Les titres sont québécois en français
   et d’Espagne en espagnol, avec le titre original entre parenthèses. À chaque nouveau film d’une saga (prochain :
   Avengers: Doomsday, le 18 décembre 2026), l’ajouter à `films.py`, revoir le texte qui cite le dernier film,
   changer `TODAY` et la date « Dernière mise à jour », puis relancer.
 - **Styles** : modifier `assets/style.css`, puis `scripts/build-css.sh` pour produire `style.min.css`,
-  que les pages chargent. Le logo est l’avatar du blogue détouré (`assets/logo-blog.png`) ; les favicons
+  que les pages chargent. La barre et le pied de page montrent l’icône de l’app (`assets/icon.png`) ; le fil
+  d’Ariane et les héros des guides gardent l’avatar du blogue détouré (`assets/logo-blog.png`) ; les favicons
   restent l’icône de l’app.
-- **Script** : `assets/main.js` change l’écran du téléphone selon la section lue et ajoute les points de navigation ; sans JavaScript, le premier écran reste affiché.
+- **Script** : `assets/main.js` change l’écran du téléphone selon la section lue (l’étape, sur l’accueil, qui
+  s’allume dans sa couleur et teinte le halo) et ajoute les points de navigation ; il givre la barre au
+  défilement. Sans JavaScript, le premier écran reste affiché.
 - **Captures de l’app** : `scripts/capture-screens.sh fr` (puis `en`) compile l’app, la lance dans
   le simulateur avec les données de démo du blogue et capture les sept écrans du téléphone, en sombre,
   en AVIF et WebP. `SCREENS="home:"` n’en refait qu’une partie ; `APPEARANCES="light dark"` capture aussi le clair.
