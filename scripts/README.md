@@ -28,6 +28,7 @@ suit la section lue. Le rouge de Porcom sert au trait de surligneur du titre, au
 | `/sequel-alternative/` | `/fr/alternative-sequel/` | `/es/alternativa-sequel/` |
 | `/sofa-time-alternative/` | `/fr/alternative-sofa-time/` | `/es/alternativa-sofa-time/` |
 | `/whats-new/` | `/fr/nouveautes/` | `/es/novedades/` |
+| `/watch-order/` (+ `marvel/`, `star-wars/`, `harry-potter/`, `james-bond/`, `fast-and-furious/`, `mission-impossible/`, `lord-of-the-rings/`, `jurassic-park/`, `alien/`, `john-wick/`, `pirates-of-the-caribbean/`, `hunger-games/`) | `/fr/films-dans-l-ordre/` (mêmes fiches) | `/es/peliculas-en-orden/` (mêmes fiches) |
 
 Les guides (suivi de séries, journal de films, liste à voir, bilan, où regarder) suivent la mise en page de
 l’accueil, téléphone à droite ; les pages « alternative à… » et les nouveautés sont en une colonne. Les
@@ -44,6 +45,13 @@ l’app, avec des espaces insécables avant `? ! : ;` et dans les « guillemets 
 
 ## Au quotidien
 
+- **Sagas dans l’ordre** : `python3 scripts/make-sagas.py` écrit le hub et les douze fiches dans les trois
+  langues, les ajoute à `sitemap.xml` et à `llms.txt`, et ajoute le hub aux Guides du pied de page des autres
+  pages. Les films (année, durée TMDB en version cinéma, titres québécois et espagnols) sont dans
+  `scripts/sagas/films.py`, le texte dans `scripts/sagas/{en,fr,es}.py`. Les titres sont québécois en français
+  et d’Espagne en espagnol, avec le titre original entre parenthèses. À chaque nouveau film d’une saga (prochain :
+  Avengers: Doomsday, le 18 décembre 2026), l’ajouter à `films.py`, revoir le texte qui cite le dernier film,
+  changer `TODAY` et la date « Dernière mise à jour », puis relancer.
 - **Styles** : modifier `assets/style.css`, puis `scripts/build-css.sh` pour produire `style.min.css`,
   que les pages chargent. Le logo est l’avatar du blogue détouré (`assets/logo-blog.png`) ; les favicons
   restent l’icône de l’app.

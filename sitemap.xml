@@ -456,4 +456,316 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/novedades/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/whats-new/"/>
   </url>
+  <url>
+    <loc>https://porcom.app/watch-order/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/marvel/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/marvel/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/marvel/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/marvel/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/marvel/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/marvel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/marvel/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/star-wars/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/star-wars/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/star-wars/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/star-wars/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/star-wars/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/star-wars/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/star-wars/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/harry-potter/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/harry-potter/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/harry-potter/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/harry-potter/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/harry-potter/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/harry-potter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/harry-potter/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/james-bond/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/james-bond/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/james-bond/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/james-bond/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/james-bond/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/james-bond/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/james-bond/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/fast-and-furious/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/fast-and-furious/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/fast-and-furious/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/fast-and-furious/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/fast-and-furious/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/fast-and-furious/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/fast-and-furious/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/mission-impossible/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/mission-impossible/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/mission-impossible/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/mission-impossible/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/mission-impossible/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/mission-impossible/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/mission-impossible/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/lord-of-the-rings/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/lord-of-the-rings/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/lord-of-the-rings/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/lord-of-the-rings/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/lord-of-the-rings/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/lord-of-the-rings/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/lord-of-the-rings/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/jurassic-park/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/jurassic-park/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/jurassic-park/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/jurassic-park/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/jurassic-park/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/jurassic-park/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/jurassic-park/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/alien/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/alien/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/alien/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/alien/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/alien/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/alien/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/alien/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/alien/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/alien/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/alien/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/alien/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/alien/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/alien/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/alien/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/alien/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/john-wick/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/john-wick/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/john-wick/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/john-wick/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/john-wick/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/john-wick/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/john-wick/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/pirates-of-the-caribbean/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/pirates-of-the-caribbean/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/pirates-of-the-caribbean/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/pirates-of-the-caribbean/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/pirates-of-the-caribbean/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/pirates-of-the-caribbean/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/pirates-of-the-caribbean/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/watch-order/hunger-games/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/hunger-games/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/fr/films-dans-l-ordre/hunger-games/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/hunger-games/"/>
+  </url>
+  <url>
+    <loc>https://porcom.app/es/peliculas-en-orden/hunger-games/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://porcom.app/watch-order/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://porcom.app/fr/films-dans-l-ordre/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://porcom.app/es/peliculas-en-orden/hunger-games/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://porcom.app/watch-order/hunger-games/"/>
+  </url>
 </urlset>
