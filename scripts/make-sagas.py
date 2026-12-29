@@ -19,6 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "sagas"))
 from films import SAGAS, TODAY  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import chrome  # noqa: E402
+import og  # noqa: E402
 
 SITE = "https://porcom.app"
 LANGS = ["en", "fr", "es"]
@@ -93,7 +94,7 @@ def ld_json(graph):
     return json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("</", "<\\/")
 
 
-def head(lang, here, title, description, ld, alternates):
+def head(lang, here, title, description, ld, alternates, h1):
     up = "../" * here.count("/")
     url = f"{SITE}/{here}"
     alt = "\n".join(f'  <link rel="alternate" hreflang="{l}" href="{SITE}/{alternates[l]}">' for l in LANGS)
@@ -126,10 +127,10 @@ def head(lang, here, title, description, ld, alternates):
   <meta property="og:url" content="{url}">
   <meta property="og:locale" content="{LOCALE[lang]}">
 {og_alt}
-  <meta property="og:image" content="{SITE}/assets/og-{lang}.png">
+  <meta property="og:image" content="{og.url(here)}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="{e(T[lang].UI['og_alt'])}">
+  <meta property="og:image:alt" content="{e(og.alt(h1))}">
   <meta name="twitter:card" content="summary_large_image">
   <script>document.documentElement.classList.add("js")</script>
 </head>
@@ -229,7 +230,7 @@ def saga_page(lang, sid):
         if item["item"]["alternateName"] is None:
             del item["item"]["alternateName"]
 
-    out = head(lang, here, title, description, ld, alternates)
+    out = head(lang, here, title, description, ld, alternates, h1)
     out += breadcrumb(lang, up, [(ui["hub_name"], hub_path(lang)), (name, None)])
     out += f"      <h1>{e(h1)}</h1>\n"
     out += f'      <p class="updated">{e(nb(lang, ui["updated"]))}</p>\n\n'
@@ -298,7 +299,7 @@ def hub_page(lang):
             {"@type": "ListItem", "position": i + 1, "name": nb(lang, fill(lang, sid, ui["h1"])),
              "url": f"{SITE}/{saga_path(lang, sid)}"} for i, sid in enumerate(SAGAS)]},
     ]
-    out = head(lang, here, title, description, ld, alternates)
+    out = head(lang, here, title, description, ld, alternates, ui["hub_h1"])
     out += breadcrumb(lang, up, [(ui["hub_name"], None)])
     out += f"      <h1>{e(ui['hub_h1'])}</h1>\n"
     out += f'      <p class="updated">{e(nb(lang, ui["updated"]))}</p>\n\n'

@@ -63,7 +63,6 @@ UI = {
                     "screen add up to your <a href=\"{up}year-in-review/\">year in review</a>. Free, with no account and no ads."),
     "hub_list_name": "Movie sagas in order",
     "list_release_name": "{name} movies in release order",
-    "og_alt": "Porcom — A tiny journal for everything you watch",
     "footer_label": "Footer",
     "guides_label": "Guides",
     "love": "love",

@@ -64,7 +64,6 @@ UI = {
                     "s’additionner jusqu’à ton <a href=\"{up}year-in-review/\">bilan de l’année</a>. Gratuit, sans compte et sans pub."),
     "hub_list_name": "Les sagas de films dans l’ordre",
     "list_release_name": "{name} : les films dans l’ordre de sortie",
-    "og_alt": "Porcom — Un petit journal pour tout ce que tu regardes",
     "footer_label": "Pied de page",
     "guides_label": "Guides",
     "love": "amour",

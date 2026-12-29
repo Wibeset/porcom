@@ -65,6 +65,12 @@ l’app, avec des espaces insécables avant `? ! : ;` et dans les « guillemets 
   et d’Espagne en espagnol, avec le titre original entre parenthèses. À chaque nouveau film d’une saga (prochain :
   Avengers: Doomsday, le 18 décembre 2026), l’ajouter à `films.py`, revoir le texte qui cite le dernier film,
   changer `TODAY` et la date « Dernière mise à jour », puis relancer.
+- **Images de partage** : `python3 scripts/og.py` donne à chaque guide, comparatif, saga et page de nouveautés sa
+  propre image Open Graph (`assets/og/<page>.jpg`, dessinée par `scripts/og.html`) et la déclare dans la page. Les mots
+  viennent de la page (titre, description, classement, films) : à relancer après avoir ajouté une page ou changé son
+  titre, et après `make-sagas.py`. `python3 scripts/og.py marvel trakt` n’en refait qu’une partie. Une nouvelle saga, un
+  nouveau comparatif ou guide a besoin de sa couleur dans `og.py`. L’accueil, l’assistance et la confidentialité gardent
+  l’image générale (`scripts/build-og.sh`).
 - **Styles** : modifier `assets/style.css`, puis `scripts/build-css.sh` pour produire `style.min.css`,
   que les pages chargent. La barre et le pied de page montrent l’icône de l’app (`assets/icon.png`) ; le fil
   d’Ariane et les héros des guides gardent l’avatar du blogue détouré (`assets/logo-blog.png`) ; les favicons

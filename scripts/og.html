@@ -1,6 +1,8 @@
 <!doctype html>
 <!-- The Open Graph cover, 1200 × 630, set like the home page's hero: the words on the left, the phone with its
-     halo on the right. scripts/build-og.sh renders it once per language (?lang=en|fr|es) to assets/og-<lang>.png. -->
+     halo on the right. scripts/build-og.sh renders it once per language (?lang=en|fr|es) to assets/og-<lang>.png.
+     scripts/og.py renders it once per guide, comparison and saga, with the page's words in the hash (JSON), to
+     assets/og/: a phone or two (shots), or a card with a list (rows) and maybe a big figure (figure). -->
 <html>
 <head>
 <meta charset="utf-8">
@@ -13,7 +15,7 @@
   .label { font-size: 17px; }
   h1 { font-size: 60px; max-width: none; margin: 16px 0 28px; }
   .swash::after { animation: none; }
-  .tagline { font-size: 24px; line-height: 1.45; color: var(--muted); max-width: 26em; }
+  .tagline { font-size: 24px; line-height: 1.45; color: var(--muted); max-width: 26em; text-wrap: pretty; }
   .art { position: absolute; top: 0; bottom: 0; left: 760px; right: 0; }
   .art::before {
     content: "";
@@ -29,6 +31,25 @@
       radial-gradient(closest-side at 42% 78%, rgb(124 92 196 / 0.5), transparent);
     filter: blur(70px);
   }
+  .art.tinted::before {
+    background:
+      radial-gradient(closest-side at 34% 34%, color-mix(in srgb, var(--glow) 75%, transparent), transparent),
+      radial-gradient(closest-side at 66% 68%, color-mix(in srgb, var(--glow) 50%, transparent), transparent);
+  }
+  .art.two .device { width: 270px; top: 150px; left: 66%; }
+  .art.two .device:first-child { top: 70px; left: 26%; z-index: 1; }
+  .card { position: absolute; top: 64px; left: 0; right: 64px; height: 502px; padding: 32px 34px; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; border-radius: 28px; background: var(--surface); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09); }
+  .card::before { content: ""; position: absolute; z-index: -1; inset: -20% 0 40% -20%; border-radius: 50%; background: var(--glow); filter: blur(70px); opacity: 0.6; }
+  .figure { font-family: var(--serif); font-size: 112px; line-height: 1; color: var(--white); }
+  .unit { margin: 16px 0 14px; font-size: 20px; color: var(--text); }
+  .rows { flex: 1; display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+  .rows li { flex: 1; display: flex; align-items: center; gap: 16px; border-top: 1px dotted rgb(255 255 255 / 0.28); font-size: 20px; color: var(--white); }
+  .rows .n { flex: none; width: 24px; font-family: var(--serif); color: var(--muted); }
+  .rows .t { flex: 1; min-width: 0; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-height: 1.2; }
+  .card:not(.plain) .t { font-size: 18px; }
+  .rows .m { flex: none; font-size: 17px; color: var(--muted); }
+  .card.plain .rows li { font-family: var(--serif); font-size: 27px; }
+  .card.plain .rows li:first-child { border-top: 0; }
   .art .device { position: absolute; top: 64px; left: 50%; width: 330px; translate: -50% 0; }
 </style>
 </head>
@@ -49,13 +70,49 @@
     es: ["Porcom — Diario de películas y series", "Un pequeño diario para todo lo que <em class=swash>ves</em>.",
          "Tráileres, episodios, veredictos y tus horas frente a la pantalla. Gratis, sin cuenta, sin anuncios."],
   };
-  const lang = new URLSearchParams(location.search).get("lang") || "en";
-  const [label, title, tagline] = copy[lang];
+  const page = location.hash ? JSON.parse(decodeURIComponent(location.hash.slice(1))) : null;
+  const lang = page?.lang || new URLSearchParams(location.search).get("lang") || "en";
+  const [label, title, tagline] = page ? [page.label, page.title, page.tagline] : copy[lang];
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text ?? "" });
   document.documentElement.lang = lang;
-  document.getElementById("label").textContent = label;
-  document.getElementById("title").innerHTML = title;
-  document.getElementById("tagline").textContent = tagline;
-  document.getElementById("shot").src = `../assets/screens/${lang}/home-dark.webp`;
+  $("label").textContent = label;
+  $("title").innerHTML = title;
+  $("tagline").textContent = tagline;
+  $("shot").src = `../assets/screens/${lang}/${page?.shots?.[0] ?? "home"}-dark.webp`;
+  if (page) {
+    const art = document.querySelector(".art");
+    art.classList.add("tinted");
+    art.style.setProperty("--glow", page.glow);
+    if (page.shots?.[1]) {
+      art.classList.add("two");
+      const second = art.firstElementChild.cloneNode(true);
+      second.firstElementChild.removeAttribute("id");
+      second.firstElementChild.src = `../assets/screens/${lang}/${page.shots[1]}-dark.webp`;
+      art.append(second);
+    }
+    if (page.rows) {
+      const card = el("div", page.figure ? "card" : "card plain");
+      if (page.figure) card.append(el("div", "figure", page.figure), el("div", "unit", page.unit));
+      const list = el("ol", "rows");
+      page.rows.forEach(([name, meta], i) => {
+        const li = el("li", "");
+        li.append(el("span", "n", i + 1), el("span", "t", name), el("span", "m", meta));
+        list.append(li);
+      });
+      card.append(list);
+      art.replaceChildren(card);
+    }
+    // Long titles shrink until the words fit the cover.
+    window.ready = document.fonts.ready.then(async () => {
+      await Promise.all([...document.images].map((img) => img.decode()));
+      const words = document.querySelector(".words"), h1 = $("title");
+      const tall = () => [...words.children].reduce((h, c) => h + c.offsetHeight, 0) > 440;
+      for (let size = 60; size > 38 && (tall() || h1.scrollWidth > h1.clientWidth); size -= 2) h1.style.fontSize = `${size - 2}px`;
+      const rows = document.querySelector(".rows");
+      if (rows && rows.scrollHeight > rows.clientHeight) throw new Error("The list overflows its card");
+    });
+  }
 </script>
 </body>
 </html>
